@@ -1,0 +1,1078 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/old_hexo_blog/img/goose.png">
+  <link rel="icon" href="/old_hexo_blog/img/goose.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Victor">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="Python虚拟环境配置与使用教程deepseek  写给零基础新手的开篇指南 想象这样一个场景：你在厨房准备两桌宴席，一桌需要川菜麻辣口味，另一桌需要粤菜清淡口味。如果所有调料都混在同一个调料盒里，会发生什么？Python开发中的虚拟环境，就是帮你把不同项目的&quot;调料&quot;分开存放的智能工具箱。  一、为什么需要虚拟环境？(超详细解析) 1.1 现实中的血泪教训 假设你同时开发两个">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Victor&#39;s blog">
+<meta property="og:url" content="https://zhoucourier.github.io/old_hexo_blog/2026/09/19/Python%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/index.html">
+<meta property="og:site_name" content="Victor&#39;s blog">
+<meta property="og:description" content="Python虚拟环境配置与使用教程deepseek  写给零基础新手的开篇指南 想象这样一个场景：你在厨房准备两桌宴席，一桌需要川菜麻辣口味，另一桌需要粤菜清淡口味。如果所有调料都混在同一个调料盒里，会发生什么？Python开发中的虚拟环境，就是帮你把不同项目的&quot;调料&quot;分开存放的智能工具箱。  一、为什么需要虚拟环境？(超详细解析) 1.1 现实中的血泪教训 假设你同时开发两个">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://docs.conda.io/en/latest/_images/win-install-options.png">
+<meta property="og:image" content="https://docs.anaconda.com/_images/nav-logo.png">
+<meta property="article:published_time" content="2026-09-18T16:08:20.304Z">
+<meta property="article:modified_time" content="2025-02-02T14:51:32.050Z">
+<meta property="article:author" content="Victor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://docs.conda.io/en/latest/_images/win-install-options.png">
+  
+  
+  
+  <title>Victor&#39;s blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/KaTeX/0.16.2/katex.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/old_hexo_blog/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/old_hexo_blog/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/old_hexo_blog/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zhoucourier.github.io","root":"/old_hexo_blog/","version":"1.9.8","typing":{"enable":true,"typeSpeed":50,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"left","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":"tug7FNRscgxNLfy5wuyQCOHw-MdYXbMMI","app_key":"3wRjVGCsJDHKYTxHzELIibA7","server_url":null,"path":"window.location.pathname","ignore_local":true},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/old_hexo_blog/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/old_hexo_blog/js/utils.js" ></script>
+  <script  src="/old_hexo_blog/js/color-schema.js" ></script>
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/old_hexo_blog/">
+      <strong>Victor</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/old_hexo_blog/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/old_hexo_blog/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/old_hexo_blog/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/old_hexo_blog/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/old_hexo_blog/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/old_hexo_blog/links/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>友链</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/old_hexo_blog/languages/" target="_self">
+                <i class="iconfont icon-language-fill"></i>
+                <span>languages</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/old_hexo_blog/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text=""></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-09-19 00:08" pubdate>
+          2026年9月19日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.7k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          23 分钟
+        
+      </span>
+    
+
+    
+    
+      
+        <span id="leancloud-page-views-container" class="post-meta" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <span id="leancloud-page-views"></span> 次
+        </span>
+        
+      
+      
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="padding-left: 2rem; margin-right: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header"></h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2025年2月2日 晚上
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <h1>Python虚拟环境配置与使用教程deepseek</h1>
+<hr>
+<h2 id="写给零基础新手的开篇指南">写给零基础新手的开篇指南</h2>
+<p><strong>想象这样一个场景</strong>：你在厨房准备两桌宴席，一桌需要川菜麻辣口味，另一桌需要粤菜清淡口味。如果所有调料都混在同一个调料盒里，会发生什么？Python开发中的<strong>虚拟环境</strong>，就是帮你把不同项目的&quot;调料&quot;分开存放的智能工具箱。</p>
+<hr>
+<h2 id="一、为什么需要虚拟环境？-超详细解析">一、为什么需要虚拟环境？(超详细解析)</h2>
+<h3 id="1-1-现实中的血泪教训">1.1 现实中的血泪教训</h3>
+<p>假设你同时开发两个项目：</p>
+<ul>
+<li><strong>项目A</strong>：使用Django 2.2开发的老系统</li>
+<li><strong>项目B</strong>：使用Django 4.0开发的新项目</li>
+</ul>
+<p>如果全局安装Django 4.0，运行项目A时会出现：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs python">ImportError: cannot <span class="hljs-keyword">import</span> name <span class="hljs-string">&#x27;url&#x27;</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;django.urls&#x27;</span><br></code></pre></td></tr></table></figure>
+<p>这就是典型的版本冲突！虚拟环境就像给每个项目单独配的<strong>隔离工作间</strong>，彻底解决这类问题。</p>
+<h3 id="1-2-四大核心价值">1.2 四大核心价值</h3>
+<ol>
+<li><strong>隔离性</strong>：每个项目拥有独立的Python解释器和依赖库</li>
+<li><strong>可移植性</strong>：通过依赖清单文件轻松复现环境</li>
+<li><strong>安全性</strong>：避免因权限问题误操作系统级包</li>
+<li><strong>整洁性</strong>：保持开发机Python环境干净清爽</li>
+</ol>
+<h3 id="1-3-什么时候必须用？">1.3 什么时候必须用？</h3>
+<ul>
+<li>同时维护多个Python项目</li>
+<li>需要测试不同版本库的兼容性</li>
+<li>团队协作开发时统一环境</li>
+<li>部署到服务器前进行环境预配置</li>
+</ul>
+<hr>
+<h2 id="二、内置venv环境配置（手把手教学）">二、内置venv环境配置（手把手教学）</h2>
+<h3 id="2-1-创建虚拟环境（含原理图解）">2.1 创建虚拟环境（含原理图解）</h3>
+<p><strong>操作步骤</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Windows系统</span><br>python -m venv my_project_env<br><br><span class="hljs-comment"># macOS/Linux系统</span><br>python3 -m venv my_project_env<br></code></pre></td></tr></table></figure>
+<p><strong>关键文件结构</strong>（创建后自动生成）：</p>
+<figure class="highlight crystal"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs crystal">my_project_env/<br>├── bin/            <span class="hljs-comment"># 环境核心组件</span><br>│   ├── python      <span class="hljs-comment"># 专属Python解释器</span><br>│   └── activate    <span class="hljs-comment"># 环境激活脚本</span><br>├── <span class="hljs-class"><span class="hljs-keyword">lib</span>/            <span class="hljs-comment"># 第三方库安装目录</span></span><br>└── <span class="hljs-keyword">include</span>/        <span class="hljs-comment"># C头文件存放处</span><br></code></pre></td></tr></table></figure>
+<h3 id="2-2-激活环境的三种姿势">2.2 激活环境的三种姿势</h3>
+<p><strong>Windows系统</strong>：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-comment"># PowerShell用户</span><br>.\my_project_env\Scripts\Activate.ps1<br><br><span class="hljs-comment"># 传统CMD用户</span><br>my_project_env\Scripts\activate.bat<br></code></pre></td></tr></table></figure>
+<p><strong>macOS/Linux系统</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">source</span> my_project_env/bin/activate<br></code></pre></td></tr></table></figure>
+<p><strong>激活成功标志</strong>：命令行提示符前出现环境名称</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">(my_project_env) user@host:~$ <br></code></pre></td></tr></table></figure>
+<h3 id="2-3-包管理的黄金法则">2.3 包管理的黄金法则</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 安装指定版本包（示例）</span><br>pip install django==3.2.18<br><br><span class="hljs-comment"># 查看已安装包</span><br>pip list<br><br><span class="hljs-comment"># 生成依赖清单（重要！）</span><br>pip freeze &gt; requirements.txt<br><br><span class="hljs-comment"># 根据清单安装依赖（团队协作必备）</span><br>pip install -r requirements.txt<br></code></pre></td></tr></table></figure>
+<p><strong>注意事项</strong>：</p>
+<ul>
+<li>永远不要在激活的环境中使用<code>sudo pip install</code></li>
+<li>每次安装新包后及时更新requirements.txt</li>
+<li>遇到安装错误时先升级pip：<code>python -m pip install --upgrade pip</code></li>
+</ul>
+<h3 id="2-4-环境退出与删除">2.4 环境退出与删除</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 退出当前环境</span><br>deactivate<br><br><span class="hljs-comment"># 删除环境（谨慎操作！）</span><br><span class="hljs-comment"># Windows</span><br><span class="hljs-built_in">rmdir</span> /s /q my_project_env<br><br><span class="hljs-comment"># macOS/Linux</span><br><span class="hljs-built_in">rm</span> -rf my_project_env<br></code></pre></td></tr></table></figure>
+<hr>
+<h2 id="三、Conda环境管理（科研开发首选）">三、Conda环境管理（科研开发首选）</h2>
+<h3 id="3-1-Conda-vs-venv-核心差异">3.1 Conda vs venv 核心差异</h3>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>venv</th>
+<th>Conda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理对象</td>
+<td>仅Python包</td>
+<td>任意软件包</td>
+</tr>
+<tr>
+<td>Python版本管理</td>
+<td>不支持</td>
+<td>完美支持</td>
+</tr>
+<tr>
+<td>依赖解析</td>
+<td>基础级</td>
+<td>智能级</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>纯Python项目</td>
+<td>数据科学/跨语言</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-2-Conda安装指南">3.2 Conda安装指南</h3>
+<ol>
+<li>访问<a target="_blank" rel="noopener" href="https://docs.conda.io/en/latest/miniconda.html">Miniconda官网</a></li>
+<li>选择对应系统的安装包（推荐Python 3.9版本）</li>
+<li>安装时务必勾选&quot;Add to PATH&quot;</li>
+</ol>
+<p><strong>验证安装成功</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda --version<br><span class="hljs-comment"># 应输出类似：conda 23.3.1</span><br></code></pre></td></tr></table></figure>
+<h3 id="3-3-Conda环境全流程操作">3.3 Conda环境全流程操作</h3>
+<p><strong>创建指定Python版本的环境</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda create -n data_analysis python=3.9<br></code></pre></td></tr></table></figure>
+<p><strong>激活环境</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda activate data_analysis<br></code></pre></td></tr></table></figure>
+<p><strong>混合安装方式</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda install numpy   <span class="hljs-comment"># 通过conda安装科学计算包</span><br>pip install requests  <span class="hljs-comment"># 通过pip安装纯Python包</span><br></code></pre></td></tr></table></figure>
+<p><strong>环境克隆与迁移</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 克隆环境</span><br>conda create --name new_env --<span class="hljs-built_in">clone</span> old_env<br><br><span class="hljs-comment"># 导出环境配置</span><br>conda <span class="hljs-built_in">env</span> <span class="hljs-built_in">export</span> &gt; environment.yml<br><br><span class="hljs-comment"># 根据yml文件创建环境</span><br>conda <span class="hljs-built_in">env</span> create -f environment.yml<br></code></pre></td></tr></table></figure>
+<hr>
+<h2 id="四、避坑指南（新手常见问题）">四、避坑指南（新手常见问题）</h2>
+<h3 id="4-1-环境激活失败排查">4.1 环境激活失败排查</h3>
+<p><strong>症状</strong>：执行activate后无环境提示<br>
+<strong>解决方案</strong>：</p>
+<ol>
+<li>检查路径是否正确（大小写敏感！）</li>
+<li>Windows系统需以管理员身份运行PowerShell</li>
+<li>执行策略问题处理：</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">Set-ExecutionPolicy</span> RemoteSigned <span class="hljs-literal">-Scope</span> CurrentUser<br></code></pre></td></tr></table></figure>
+<h3 id="4-2-环境位置选择原则">4.2 环境位置选择原则</h3>
+<ul>
+<li><strong>方案一</strong>：全局统一存放（推荐）<br>
+<code>~/venvs/project_name_env</code><br>
+优点：便于管理，不与项目文件混在一起</li>
+<li><strong>方案二</strong>：项目内嵌存放<br>
+<code>project_root/.venv</code><br>
+优点：与项目绑定紧密，需添加<code>.gitignore</code></li>
+</ul>
+<h3 id="4-3-环境损坏修复技巧">4.3 环境损坏修复技巧</h3>
+<p><strong>venv环境</strong>：直接删除重建最快<br>
+<strong>Conda环境</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda clean --all      <span class="hljs-comment"># 清理缓存</span><br>conda update --all     <span class="hljs-comment"># 更新所有包</span><br>conda install --revision 0  <span class="hljs-comment"># 回滚到初始状态</span><br></code></pre></td></tr></table></figure>
+<hr>
+<h2 id="五、高手进阶路线">五、高手进阶路线</h2>
+<h3 id="5-1-虚拟环境优化技巧">5.1 虚拟环境优化技巧</h3>
+<p><strong>加速pip安装</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 使用清华镜像源</span><br>pip install -i https://pypi.tuna.tsinghua.edu.cn/simple package_name<br><br><span class="hljs-comment"># 生成永久配置</span><br>pip config <span class="hljs-built_in">set</span> global.index-url https://pypi.tuna.tsinghua.edu.cn/simple<br></code></pre></td></tr></table></figure>
+<p><strong>Conda换源方法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/<br>conda config --<span class="hljs-built_in">set</span> show_channel_urls <span class="hljs-built_in">yes</span><br></code></pre></td></tr></table></figure>
+<h3 id="5-2-IDE整合指南">5.2 IDE整合指南</h3>
+<p><strong>VSCode配置</strong>：</p>
+<ol>
+<li>按<code>Ctrl+Shift+P</code>打开命令面板</li>
+<li>搜索&quot;Python: Select Interpreter&quot;</li>
+<li>选择虚拟环境中的python.exe路径</li>
+</ol>
+<p><strong>PyCharm配置</strong>：</p>
+<ol>
+<li>打开File &gt; Settings &gt; Project: xxx &gt; Python Interpreter</li>
+<li>点击齿轮图标选择&quot;Add&quot;</li>
+<li>选择Existing environment并指向venv目录</li>
+</ol>
+<hr>
+<h2 id="六、知识拓展资源">六、知识拓展资源</h2>
+<ol>
+<li><a target="_blank" rel="noopener" href="https://docs.python.org/3/library/venv.html">官方venv文档</a> - Python标准环境管理工具手册</li>
+<li><a target="_blank" rel="noopener" href="https://docs.conda.io/projects/conda/en/latest/user-guide/cheatsheet.html">Conda备忘单</a> - 常用命令速查表</li>
+<li><a target="_blank" rel="noopener" href="https://packaging.python.org/en/latest/">Python打包指南</a> - 项目发布必备知识</li>
+</ol>
+<p><strong>实战练习</strong>：尝试为一个Django项目和一个机器学习项目分别创建环境，安装以下依赖：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># Django项目</span><br>django==3.2.18<br>psycopg2-binary==2.9.5<br><br><span class="hljs-comment"># 机器学习项目</span><br>numpy==1.23.5<br>pandas==1.5.3<br>scikit-learn==1.2.2<br></code></pre></td></tr></table></figure>
+<hr>
+<p><strong>最后提醒</strong>：每次开始新项目时，养成<code>创建环境 → 激活环境 → 安装依赖</code>的条件反射，这将为你避免90%的环境问题！</p>
+<h1>补充</h1>
+<p>（由于技术原因，联网搜索暂不可用）</p>
+<hr>
+<h2 id="写给零基础新手的开篇指南-2">写给零基础新手的开篇指南</h2>
+<p>![虚拟环境工作原理示意图]独立房间，拥有专属的Python解释器和软件包仓库）</p>
+<p><strong>先看一个生活案例</strong>：你家的工具箱如果所有工具都混在一起，找螺丝刀时需要翻遍整个箱子。Python开发中的<strong>虚拟环境</strong>，就是给每个项目单独配置的工具抽屉，需要什么工具随时取用，互不干扰。</p>
+<hr>
+<h2 id="一、虚拟环境核心原理（深度解析）">一、虚拟环境核心原理（深度解析）</h2>
+<h3 id="1-1-环境隔离三要素">1.1 环境隔离三要素</h3>
+<ul>
+<li><strong>Python解释器隔离</strong>：每个环境有独立的Python版本</li>
+<li><strong>库存储隔离</strong>：第三方包安装在环境专属目录</li>
+<li><strong>路径优先级调整</strong>：激活环境后优先使用环境内命令</li>
+</ul>
+<h3 id="1-2-虚拟环境文件结构解剖">1.2 虚拟环境文件结构解剖</h3>
+<figure class="highlight applescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs applescript">myenv/                  <span class="hljs-comment"># 环境根目录</span><br>├── bin/                <span class="hljs-comment"># 核心命令目录（Linux/macOS）</span><br>│   ├── python         <span class="hljs-comment"># 专属Python解释器</span><br>│   ├── pip            <span class="hljs-comment"># 环境专属pip</span><br>│   └── <span class="hljs-built_in">activate</span>       <span class="hljs-comment"># 激活脚本</span><br>├── Scripts/            <span class="hljs-comment"># Windows专用命令目录</span><br>│   ├── <span class="hljs-built_in">activate</span>.bat   <span class="hljs-comment"># CMD激活脚本</span><br>│   └── <span class="hljs-built_in">activate</span>.ps1   <span class="hljs-comment"># PowerShell激活脚本</span><br>├── lib/                <span class="hljs-comment"># 库存储目录</span><br>│   └── python3<span class="hljs-number">.9</span>/     <span class="hljs-comment"># 对应Python版本</span><br>│       └── site-packages/  <span class="hljs-comment"># 第三方包安装位置</span><br>└── pyvenv.cfg         <span class="hljs-comment"># 环境配置文件</span><br></code></pre></td></tr></table></figure>
+<hr>
+<h2 id="二、Anaconda-Miniconda-专题详解">二、Anaconda/Miniconda 专题详解</h2>
+<h3 id="2-1-发行版对比选择指南">2.1 发行版对比选择指南</h3>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Miniconda</th>
+<th>Anaconda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安装包大小</td>
+<td>~50MB</td>
+<td>~3GB</td>
+</tr>
+<tr>
+<td>预装包数量</td>
+<td>仅conda+python</td>
+<td>1500+数据科学包</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>自定义环境开发</td>
+<td>即开即用数据科学</td>
+</tr>
+<tr>
+<td>磁盘占用</td>
+<td>灵活可控</td>
+<td>默认占用10GB+</td>
+</tr>
+<tr>
+<td>推荐用户</td>
+<td>开发者/进阶用户</td>
+<td>数据分析新手</td>
+</tr>
+</tbody>
+</table>
+<p><strong>选择建议</strong>：</p>
+<ul>
+<li>开发机器学习项目优先选Miniconda</li>
+<li>教学/快速原型开发可用Anaconda</li>
+<li>服务器环境务必选择Miniconda</li>
+</ul>
+<h3 id="2-2-Windows系统安装全流程">2.2 Windows系统安装全流程</h3>
+<h4 id="2-2-1-安装前准备">2.2.1 安装前准备</h4>
+<ol>
+<li>访问<a target="_blank" rel="noopener" href="https://docs.conda.io/en/latest/miniconda.html">Miniconda下载页</a></li>
+<li>选择对应版本：
+<ul>
+<li>Python 3.9（兼容性最佳）</li>
+<li>64位安装程序（除非使用32位系统）</li>
+</ul>
+</li>
+<li>右键安装程序选择&quot;以管理员身份运行&quot;</li>
+</ol>
+<h4 id="2-2-2-安装过程关键步骤">2.2.2 安装过程关键步骤</h4>
+<p><img src="https://docs.conda.io/en/latest/_images/win-install-options.png" srcset="/old_hexo_blog/img/loading.gif" lazyload alt="conda安装界面"></p>
+<ol>
+<li>安装类型选择：
+<ul>
+<li><strong>Just Me</strong>（单用户）或<strong>All Users</strong>（需管理员权限）</li>
+</ul>
+</li>
+<li>安装路径：
+<ul>
+<li>建议默认路径 <code>C:\Users\&lt;用户名&gt;\Miniconda3</code></li>
+<li>避免包含空格或中文的路径</li>
+</ul>
+</li>
+<li>高级选项：
+<ul>
+<li>✅ Add Miniconda3 to my PATH environment variable</li>
+<li>✅ Register Miniconda3 as my default Python 3.9</li>
+<li>（⚠️ 老版本Python用户需谨慎勾选）</li>
+</ul>
+</li>
+</ol>
+<h4 id="2-2-3-环境变量配置（补救方案）">2.2.3 环境变量配置（补救方案）</h4>
+<p>若安装时未勾选PATH配置，手动添加：</p>
+<ol>
+<li>打开系统属性 → 高级 → 环境变量</li>
+<li>在用户变量Path中添加：<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs xml">C:\Users\<span class="hljs-tag">&lt;<span class="hljs-name">用户名</span>&gt;</span>\Miniconda3<br>C:\Users\<span class="hljs-tag">&lt;<span class="hljs-name">用户名</span>&gt;</span>\Miniconda3\Scripts<br>C:\Users\<span class="hljs-tag">&lt;<span class="hljs-name">用户名</span>&gt;</span>\Miniconda3\Library\bin<br></code></pre></td></tr></table></figure>
+</li>
+<li>验证配置：<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs cmd">conda --version<br></code></pre></td></tr></table></figure>
+</li>
+</ol>
+<h3 id="2-3-Conda核心操作手册">2.3 Conda核心操作手册</h3>
+<h4 id="创建环境进阶技巧">创建环境进阶技巧</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 创建指定Python版本的环境</span><br>conda create -n py39 python=3.9<br><br><span class="hljs-comment"># 创建包含基础科学计算包的环境</span><br>conda create -n datascience python=3.9 numpy pandas matplotlib<br><br><span class="hljs-comment"># 克隆现有环境</span><br>conda create --name clone_env --<span class="hljs-built_in">clone</span> original_env<br></code></pre></td></tr></table></figure>
+<h4 id="环境迁移完整方案">环境迁移完整方案</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 导出精确环境配置（包含渠道信息）</span><br>conda <span class="hljs-built_in">env</span> <span class="hljs-built_in">export</span> &gt; environment.yml<br><br><span class="hljs-comment"># 根据yml文件重建环境</span><br>conda <span class="hljs-built_in">env</span> create -f environment.yml<br><br><span class="hljs-comment"># 跨平台迁移技巧（Windows→Linux）</span><br>conda <span class="hljs-built_in">env</span> <span class="hljs-built_in">export</span> | grep -v <span class="hljs-string">&quot;^prefix: &quot;</span> &gt; environment.yml<br></code></pre></td></tr></table></figure>
+<h3 id="2-4-安装后管理指南">2.4 安装后管理指南</h3>
+<h4 id="存储位置管理">存储位置管理</h4>
+<ul>
+<li>默认环境存储路径：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">C:\Users\&lt;用户名&gt;\Miniconda3\envs\   <span class="hljs-comment"># Windows</span><br>~/miniconda3/envs/                <span class="hljs-comment"># Linux/macOS</span><br></code></pre></td></tr></table></figure>
+</li>
+<li>修改默认环境路径：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda config --add envs_dirs /new/path<br></code></pre></td></tr></table></figure>
+</li>
+</ul>
+<h4 id="磁盘空间清理">磁盘空间清理</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 删除无用安装包缓存</span><br>conda clean --all<br><br><span class="hljs-comment"># 查看各环境占用空间</span><br>conda <span class="hljs-built_in">env</span> list --verbose<br><br><span class="hljs-comment"># 彻底卸载环境</span><br>conda remove --name env_name --all<br></code></pre></td></tr></table></figure>
+<h4 id="完全卸载Conda">完全卸载Conda</h4>
+<ol>
+<li>删除安装目录（如 <code>C:\Miniconda3</code>）</li>
+<li>清理环境变量PATH中的conda相关路径</li>
+<li>删除以下隐藏配置文件：
+<ul>
+<li><code>C:\Users\&lt;用户名&gt;\.condarc</code></li>
+<li><code>C:\Users\&lt;用户名&gt;\.conda\</code></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="三、避坑大全（含解决方案）">三、避坑大全（含解决方案）</h2>
+<h3 id="3-1-环境激活异常处理">3.1 环境激活异常处理</h3>
+<h4 id="症状：‘conda’-不是内部或外部命令">症状：‘conda’ 不是内部或外部命令</h4>
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li>检查环境变量PATH是否包含conda路径</li>
+<li>尝试在Anaconda Prompt中执行命令</li>
+<li>重新运行安装程序的&quot;Repair&quot;功能</li>
+</ol>
+<h4 id="症状：无法加载Activate-ps1脚本">症状：无法加载Activate.ps1脚本</h4>
+<p><strong>解决方案</strong>（PowerShell）：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs powershell"><span class="hljs-built_in">Set-ExecutionPolicy</span> RemoteSigned <span class="hljs-literal">-Scope</span> CurrentUser<br></code></pre></td></tr></table></figure>
+<h3 id="3-2-多版本Python管理策略">3.2 多版本Python管理策略</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 查看所有Python版本</span><br>conda search python<br><br><span class="hljs-comment"># 创建不同版本环境</span><br>conda create -n py27 python=2.7<br>conda create -n py310 python=3.10<br><br><span class="hljs-comment"># 切换全局默认Python</span><br>conda install python=3.10<br></code></pre></td></tr></table></figure>
+<h3 id="3-3-混合使用conda与pip原则">3.3 混合使用conda与pip原则</h3>
+<ol>
+<li>优先使用conda安装基础包</li>
+<li>pip安装conda仓库没有的包</li>
+<li>安装顺序：conda → pip → conda</li>
+<li>重要包用conda固定版本：<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">conda install numpy=1.21<br></code></pre></td></tr></table></figure>
+</li>
+</ol>
+<hr>
+<h2 id="四、可视化工具推荐">四、可视化工具推荐</h2>
+<h3 id="4-1-Anaconda-Navigator">4.1 Anaconda Navigator</h3>
+<p><img src="https://docs.anaconda.com/_images/nav-logo.png" srcset="/old_hexo_blog/img/loading.gif" lazyload alt="Navigator界面"></p>
+<ul>
+<li>图形化环境管理</li>
+<li>一键安装常见IDE</li>
+<li>包搜索可视化</li>
+</ul>
+<h3 id="4-2-VS-Code集成方案">4.2 VS Code集成方案</h3>
+<ol>
+<li>安装Python扩展</li>
+<li>按Ctrl+Shift+P选择解释器</li>
+<li>选择虚拟环境中的python.exe路径</li>
+</ol>
+<hr>
+<h2 id="五、最佳实践清单">五、最佳实践清单</h2>
+<ol>
+<li><strong>命名规范</strong>：环境名体现用途（如 <code>web_django</code>）</li>
+<li><strong>定期清理</strong>：每月执行 <code>conda clean --all</code></li>
+<li><strong>依赖固化</strong>：每次修改环境后更新requirements.txt</li>
+<li><strong>环境隔离</strong>：不同项目严禁共用环境</li>
+<li><strong>备份策略</strong>：重要环境导出yml文件存档</li>
+</ol>
+<hr>
+<h2 id="六、终极配置方案">六、终极配置方案</h2>
+<h3 id="6-1-永久换源配置">6.1 永久换源配置</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># conda清华源配置</span><br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/<br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/<br>conda config --<span class="hljs-built_in">set</span> show_channel_urls <span class="hljs-built_in">yes</span><br><br><span class="hljs-comment"># pip阿里云镜像</span><br>pip config <span class="hljs-built_in">set</span> global.index-url https://mirrors.aliyun.com/pypi/simple/<br></code></pre></td></tr></table></figure>
+<h3 id="6-2-环境快速切换脚本">6.2 环境快速切换脚本</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># env_switch.bat（Windows）</span><br>@<span class="hljs-built_in">echo</span> off<br><span class="hljs-built_in">set</span> /p env_name=请输入环境名称：<br>call conda activate %env_name%<br></code></pre></td></tr></table></figure>
+<hr>
+<p><strong>特别提醒</strong>：遇到环境问题时，记住这个万能三步法：</p>
+<ol>
+<li>检查是否激活正确环境</li>
+<li>确认Python解释器路径</li>
+<li>查看已安装包列表验证依赖</li>
+</ol>
+<p>现在，你已经掌握了Python环境管理的核心技能！建议创建测试环境进行实操练习，后续开发中遇到任何环境问题，都可回查本指南找到解决方案。</p>
+<link rel="stylesheet" href="/old_hexo_blog/css/spoiler.css" type="text/css"><script src="/old_hexo_blog/js/spoiler.js" type="text/javascript" async></script>
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div></div>
+      <div>https://zhoucourier.github.io/old_hexo_blog/2026/09/19/Python虚拟环境配置与使用教程/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Victor</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年9月19日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/old_hexo_blog/2026/09/19/encoding/" title="encoding">
+                        <span class="hidden-mobile">encoding</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+
+</div>
+
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/old_hexo_blog/js/events.js" ></script>
+<script  src="/old_hexo_blog/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/old_hexo_blog/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/old_hexo_blog/js/leancloud.js" ></script>
+
+  <script  src="/old_hexo_blog/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/old_hexo_blog/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
